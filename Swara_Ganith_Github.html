@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swara Ganith</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#445248;--bg2:#60725f;--ink:#f5ecd9;--muted:#d3cab2;--line:rgba(245,236,217,.24);--glass:rgba(40,52,44,.64);
+  --accent:#f0c46a;--accent2:#d98558;--good:#b9d98f;--warn:#f0c46a;--bad:#ff9a7e;--on:#2a1c10;--vig:rgba(18,26,20,.4);--track:rgba(245,236,217,.16);
+  color-scheme:dark;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){--bg:#d6dbc6;--bg2:#ece6d0;--ink:#28332b;--muted:#4f5b4a;--line:rgba(40,51,43,.24);--glass:rgba(244,240,222,.8);
+    --accent:#8f5319;--accent2:#b0502a;--good:#456a28;--warn:#9a5d0b;--bad:#a8321f;--on:#fff6e4;--vig:rgba(60,70,50,.18);--track:rgba(40,51,43,.14);color-scheme:light}
+}
+:root[data-theme="dark"]{--bg:#445248;--bg2:#60725f;--ink:#f5ecd9;--muted:#d3cab2;--glass:rgba(40,52,44,.64);--accent:#f0c46a;--on:#2a1c10;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(ellipse at 50% 20%,var(--bg2),var(--bg) 75%);background-attachment:fixed;color:var(--ink);font:400 1rem/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.cap{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:1;font:italic 700 1.7rem "Cormorant Garamond",Georgia,serif;color:var(--ink);opacity:.8;pointer-events:none}
+.vig{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 48%,var(--vig) 100%)}
+.grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+nav{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 20px 14px}
+nav b{font:700 1.3rem "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-size:.9rem;opacity:.85}
+main{position:relative;z-index:2}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 24px 60px;max-width:1100px;margin:0 auto}
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;color:var(--accent);margin:0 0 14px}
+h1{font:italic 700 clamp(3.6rem,15vw,10rem)/.92 "Cormorant Garamond",Georgia,serif;margin:0;background:linear-gradient(100deg,var(--ink) 20%,var(--accent) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:34rem;font-size:1.15rem;color:var(--muted);margin:22px auto 28px}
+.btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:12px 22px;border-radius:99px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.solid{background:var(--accent);color:var(--on);border-color:transparent;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.beat{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 24px;max-width:1100px;margin:0 auto}
+.beat h2{font:italic 700 clamp(3rem,11vw,7rem)/1 "Cormorant Garamond",Georgia,serif;margin:0}
+.beat p{max-width:26rem;color:var(--muted);font-size:1.1rem}
+.panel{max-width:860px;margin:0 auto 90px;padding:0 16px}
+.card{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:26px;padding:28px 22px}
+.panel h3{font:italic 700 clamp(2rem,6vw,3rem)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;margin-bottom:16px}
+.seg button{border:0;background:transparent;color:var(--ink);padding:9px 18px;border-radius:99px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on);font-weight:700}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:6px;margin:6px 0 14px}
+.chips button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:9px 0;font:inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--accent);color:var(--on);font-weight:700;border-color:transparent}
+label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+select,input[type=number]{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--ink);font:inherit}
+select option,select optgroup{background:var(--bg);color:var(--ink)}
+input[type=file]{display:none}
+.drop{display:block;border:1.5px dashed var(--line);border-radius:18px;padding:30px 16px;text-align:center;cursor:pointer;margin:0}
+.drop:hover,.drop:focus-within{border-color:var(--accent)}
+.stage{text-align:center;padding:10px 0 6px}
+.listen{width:132px;height:132px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 30%,var(--accent),var(--accent2));color:var(--on);font:700 1.05rem "Hanken Grotesk",sans-serif;cursor:pointer;box-shadow:0 0 70px -12px var(--accent)}
+.listen.on{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 90px 4px var(--accent)}}
+.status{color:var(--muted);margin:14px 0 0;min-height:1.5em}
+.lvl{height:3px;background:var(--track);border-radius:3px;margin:10px auto 0;max-width:220px;overflow:hidden}
+.lvl i{display:block;height:100%;width:0;background:var(--accent)}
+.heard{font:700 clamp(4.5rem,20vw,7.5rem)/1 "Cormorant Garamond",Georgia,serif;min-height:1em;margin-top:12px}
+.heard small{font-size:.35em;color:var(--muted);font-weight:500}
+.hz{color:var(--muted);min-height:1.5em}
+.gauge{position:relative;height:50px;margin:12px 6px 4px}
+.gauge .t{position:absolute;left:0;right:0;top:21px;height:8px;border-radius:4px;background:var(--track)}
+.gauge .z{position:absolute;left:45%;width:10%;top:21px;height:8px;background:var(--good);opacity:.6}
+.needle{position:absolute;top:4px;width:6px;height:42px;margin-left:-3px;border-radius:3px;background:var(--muted);left:50%;transition:left .08s linear,background .15s}
+.needle.ok{background:var(--good)}.needle.near{background:var(--warn)}.needle.far{background:var(--bad)}
+.ends{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.advice{font-size:1.35rem;font-weight:700;min-height:1.7em;margin-top:8px}
+.advice.ok{color:var(--good)}.advice.near{color:var(--warn)}.advice.far{color:var(--bad)}
+.aim{color:var(--muted);min-height:1.5em}
+.det{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left}
+canvas#trail{width:100%;height:170px;display:block;margin-top:10px}
+.gam{color:var(--muted);font-size:.9rem;margin-top:4px}
+details{margin-top:14px;color:var(--muted)}summary{cursor:pointer}
+.msg{color:var(--muted);min-height:1.4em;margin-top:8px}
+.ragas div{padding:9px 0;border-top:1px solid var(--line)}
+.ragas .top{font:italic 700 clamp(1.7rem,6vw,2.4rem)/1.1 "Cormorant Garamond",Georgia,serif;border-top:0;color:var(--accent)}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:80px;margin-top:14px}
+.bars div{background:var(--muted);opacity:.45;border-radius:3px 3px 0 0;min-height:3px}
+.bars div.in{background:var(--accent);opacity:1}
+.names{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;font-size:.68rem;color:var(--muted);text-align:center;margin-top:4px}
+.names .on{color:var(--ink);font-weight:700}
+footer{position:relative;z-index:2;text-align:center;color:var(--muted);padding:30px 20px 60px;font-size:.9rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.skip{position:fixed;left:12px;top:-70px;z-index:20;background:var(--accent);color:var(--on);padding:8px 14px;border-radius:8px;text-decoration:none}.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}
+.calm #gl,.calm .cap{display:none}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 70px);z-index:30;max-width:90vw;background:var(--glass);border:1px solid var(--line);padding:10px 16px;border-radius:14px;backdrop-filter:blur(12px);text-align:center}.toast[hidden]{display:none}
+.hero h1,.beat h2{filter:drop-shadow(0 2px 18px rgba(0,0,0,.25))}
+@media (prefers-reduced-motion:reduce){.listen.on{animation:none}.needle{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tune" data-go="tune">Skip to the tuner</a>
+<div class="sr" id="live" aria-live="polite"></div><div class="toast" id="toast" role="status" hidden></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="cap" id="cap" aria-hidden="true"></div><div class="vig"></div><div class="grain"></div>
+<nav><b>Swara Ganith</b><span><a href="#tune" data-go="tune">Tune</a><a href="#raga" data-go="raga">Find a raga</a><button class="btn" id="calmBtn" aria-pressed="false" style="padding:6px 14px;margin-left:18px;font-size:.85rem">Calm mode</button></span></nav>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow in">Pitch · Swara · Raga</p>
+    <h1 class="in">Swara<br>Ganith</h1>
+    <p class="lede in">More than a tuner: it names your swara, guides you to the true pitch of any raga, and finds the raga of any recording.</p>
+    <div class="in"><a class="btn solid" href="#tune" data-go="tune">Begin</a></div>
+  </section>
+
+  <section class="beat"><h2 class="reveal">Hear it.</h2><p class="reveal">Your microphone listens to one note at a time. Nothing ever leaves your device.</p></section>
+  <section class="beat"><h2 class="reveal">Name it.</h2><p class="reveal">Note, octave, swara and cents, the instant you sing it.</p></section>
+  <section class="beat"><h2 class="reveal">Tune it.</h2><p class="reveal">Choose a raga and follow the glowing string to the true pitch.</p></section>
+
+  <section class="panel" id="tune"><div class="card reveal">
+    <h3>The tuner</h3>
+    <p class="sub">Tap Listen, then sing or play one note. That is all you need.</p>
+    <div class="seg" role="group" aria-label="Tuner mode">
+      <button id="mFree" aria-pressed="true">Free tuner</button>
+      <button id="mPrac" aria-pressed="false">Practise a raga</button>
+    </div>
+    <div id="pracBox" hidden>
+      <label>Your Sa (base note)</label>
+      <div class="chips" id="saChips"></div>
+      <label for="scaleSel">Raga or scale</label>
+      <select id="scaleSel"></select>
+      <div style="margin-top:12px"><button class="btn" id="setSa">Set Sa from my voice</button></div>
+      <div class="msg" id="calmsg" role="status"></div>
+    </div>
+    <div class="stage">
+      <button class="listen" id="startBtn">Listen</button>
+      <div class="status" id="status" role="status">Tap Listen and sing one note</div>
+      <div class="lvl"><i id="lvl"></i></div>
+      <div class="heard" id="heard">–</div>
+      <div class="hz" id="hz">&nbsp;</div>
+      <div class="gauge" aria-hidden="true"><div class="t"></div><div class="z"></div><div class="needle" id="needle"></div></div>
+      <div class="ends"><span>too low</span><span>on pitch</span><span>too high</span></div>
+      <div class="advice" id="advice">&nbsp;</div>
+      <div class="aim" id="aim">&nbsp;</div>
+    </div>
+    <div class="det" id="sessBox" hidden><span id="sessText"></span><button class="btn" id="shareSess">Share</button></div>
+    <div class="det" id="detBox" hidden><span id="detText"></span><button class="btn" id="usePrac">Practise this</button></div>
+    <canvas id="trail" role="img" aria-label="Pitch trail of the last eight seconds"></canvas>
+    <div class="gam" id="gam">Pitch trail · last 8 seconds</div>
+    <details><summary>Fine-tune</summary><label for="a4">Reference pitch A4 (Hz)</label><input id="a4" type="number" min="400" max="480" value="440"><label for="tuning">Tuning for Practise mode</label><select id="tuning"><option value="equal">Equal (piano)</option><option value="just">Shruti (pure intervals)</option></select></details>
+    <details><summary>Practice log</summary><div class="msg" id="logList">No sessions yet.</div></details>
+  </div></section>
+
+  <section class="panel" id="raga"><div class="card reveal">
+    <h3>Find a raga</h3>
+    <p class="sub">Choose a song or instrumental recording. It is analysed on your device and never uploaded.</p>
+    <label class="drop" id="drop" for="songFile" tabindex="0"><strong>Choose an audio file</strong><br><span class="sub" style="margin:0">mp3, wav, m4a or ogg · works best with one voice or instrument</span></label>
+    <input id="songFile" type="file" accept="audio/*">
+    <progress id="prog" value="0" max="1" hidden style="width:100%;margin-top:14px;accent-color:var(--accent)"></progress>
+    <div class="msg" id="songMsg" role="status"></div>
+    <div id="songOut" hidden>
+      <div class="det" id="saBox" style="flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 14px"><div id="saHead" style="font:italic 700 clamp(1.5rem,5vw,2rem)/1.1 'Cormorant Garamond',Georgia,serif"></div><div id="saWhy" class="sub" style="margin:0"></div><label for="songSa" style="margin-top:8px">Wrong Sa? Choose it here</label><select id="songSa"><option value="auto">Automatic (recommended)</option></select></div>
+      <div class="ragas" id="songRagas"></div>
+      <p class="sub" id="songConf" style="margin:8px 0 0"></p><p class="sub" id="songWhy" style="margin:8px 0 0"></p>
+      <div class="bars" id="sBars"></div><div class="names" id="sNames"></div>
+      
+      <div style="margin-top:16px"><button class="btn solid" id="useSong">Practise this raga</button> <button class="btn" id="shareSong">Share result</button></div>
+    </div>
+  </div></section>
+</main>
+<footer>Swara Ganith · built for singers and players</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const NOTES=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+const SWARA=["Sa","Re♭","Re","Ga♭","Ga","Ma","Ma♯","Pa","Dha♭","Dha","Ni♭","Ni"];
+// name, notes counted from Sa, strongest note, group (0 = common scales, 1 = ragas)
+const SC=[
+["Major · Shankarabharanam",[0,2,4,5,7,9,11],9,0,"Bilawal, Bilahari"],["Natural minor · Natabhairavi",[0,2,3,5,7,8,10],8,0,"Asavari, Jaunpuri"],
+["Harmonic minor · Keeravani",[0,2,3,5,7,8,11],7,0,""],["Minor pentatonic",[0,3,5,7,10],3,0,"Dhanyasi"],
+["Kalyani (Yaman)",[0,2,4,6,7,9,11],4,1,"Yaman Kalyan"],["Harikambhoji (Khamaj)",[0,2,4,5,7,9,10],4,1,"the Mixolydian scale"],
+["Kharaharapriya (Kafi)",[0,2,3,5,7,9,10],7,1,"Bhimpalasi, Bageshree, the Dorian scale"],["Bhairav (Mayamalavagowla)",[0,1,4,5,7,8,11],8,1,""],
+["Bhairavi (Hanumatodi)",[0,1,3,5,7,8,10],5,1,"Sindhu Bhairavi"],["Bhoopali (Mohanam) · Major pentatonic",[0,2,4,7,9],4,1,"Deshkar"],
+["Malkauns (Hindolam)",[0,3,5,8,10],5,1,""],["Durga (Suddha Saveri)",[0,2,5,7,9],7,1,""],
+["Hamsadhwani",[0,2,4,7,11],7,1,""],["Madhyamavati (Megh)",[0,2,5,7,10],2,1,"Madhmad Sarang"],["Charukesi",[0,2,4,5,7,8,10],4,1,""],
+["Todi (Shubhapantuvarali)",[0,1,3,6,7,8,11],8,1,""],["Purvi (Puriya Dhanashri)",[0,1,4,6,7,8,11],4,1,"Shree"],
+["Marwa (Puriya)",[0,1,4,6,9,11],1,1,""],["Chakravakam",[0,1,4,5,7,9,10],7,1,"Ahir Bhairav"],
+["Simhendramadhyamam",[0,2,3,6,7,8,11],3,1,""],["Sriranjani",[0,2,3,5,9,10],5,1,""],["Abhogi",[0,2,3,5,9],5,1,""],
+["Bihag",[0,2,4,5,6,7,9,11],4,1,"Kedar"],["Desh",[0,2,4,5,7,9,10,11],2,1,""],["Lalit",[0,1,4,5,6,9,11],5,1,""],
+["Gaurimanohari",[0,2,3,5,7,9,11],7,1,""],["Dharmavati (Madhuvanti)",[0,2,3,6,7,9,11],7,1,""],
+["Natakapriya",[0,1,3,5,7,9,10],7,1,""],["Hemavati",[0,2,3,6,7,9,10],7,1,""],["Vachaspati",[0,2,4,6,7,9,10],4,1,""]
+].map(r=>({n:r[0],s:r[1],v:r[2],g:r[3],a:r[4]}));
+const ALL=[0,1,2,3,4,5,6,7,8,9,10,11];
+const S={tuning:"equal",calm:false,sess:null,lastSess:"",thr:.008,minRms:1,frames:0,quiet:0,jump:0,perf:{ft:16,fc:0,last:0},mode:"free",tonic:0,sc:0,a4:440,shift:0,lock:false,run:false,ctx:null,an:null,stream:null,buf:null,raf:0,
+  recent:[],miss:0,hist:new Array(12).fill(0),tick:0,trail:[],cal:null,vc:null,live:null,song:null,top:null};
+const viz={level:0,pc:-1,tune:0};
+const JI=[0,112,204,316,386,498,590,702,814,884,996,1088],gr=d=>S.tuning==="just"?JI[d]/100:d;
+let lenis=null;
+
+/* ---------- UI setup ---------- */
+NOTES.forEach((n,i)=>{
+  const b=document.createElement("button");b.textContent=n;b.onclick=()=>{S.tonic=i;S.shift=0;S.lock=false;sync()};$("saChips").appendChild(b);
+  const o=document.createElement("option");o.value=i;o.textContent="Sa = "+n;$("songSa").appendChild(o)});
+[["Common scales",0],["Ragas",1]].forEach(g=>{const og=document.createElement("optgroup");og.label=g[0];
+  SC.forEach((r,i)=>{if(r.g===g[1]){const o=document.createElement("option");o.value=i;o.textContent=r.n;og.appendChild(o)}});$("scaleSel").appendChild(og)});
+function sync(){
+  $("mFree").setAttribute("aria-pressed",S.mode==="free");$("mPrac").setAttribute("aria-pressed",S.mode==="prac");
+  $("pracBox").hidden=S.mode!=="prac";$("scaleSel").value=S.sc;
+  [...$("saChips").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===S.tonic))}
+$("mFree").onclick=()=>{S.mode="free";sync()};
+$("mPrac").onclick=()=>{S.mode="prac";sync()};
+$("scaleSel").onchange=function(){S.sc=+this.value};
+$("a4").onchange=function(){const v=+this.value;if(v>=400&&v<=480)S.a4=v};
+function goTo(id){const el=$(id);if(lenis)lenis.scrollTo(el,{offset:-10});else el.scrollIntoView({behavior:"smooth"})}
+document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();goTo(a.dataset.go)});
+function practise(t,i){S.mode="prac";S.tonic=t;S.sc=i;S.shift=0;S.lock=false;$("calmsg").textContent="";sync();goTo("tune")}
+$("usePrac").onclick=()=>{if(S.live)practise(S.live.t,S.live.i)};
+$("useSong").onclick=()=>{if(S.top)practise(S.top.t,S.top.i)};
+sync();
+
+/* ---------- Calm mode, practice log, sharing ---------- */
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{el.hidden=true},5500)}
+function setCalm(on,auto){S.calm=on;S.perf.fc=0;S.perf.ft=16;S.perf.last=0;document.body.classList.toggle("calm",on);
+  $("calmBtn").setAttribute("aria-pressed",on);
+  if(auto)toast("This device is struggling with the 3D scene, so calm mode is on.");else lsSet("sg-calm",on?"1":"0")}
+$("calmBtn").onclick=()=>setCalm(!S.calm,false);
+if(lsGet("sg-calm")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)setCalm(true,false);
+let lastSay=0;
+function say(t){const n=performance.now();if(n-lastSay>2500){lastSay=n;$("live").textContent=t}}
+function rec(t,off){
+  const s=S.sess;if(!s)return;s.n++;const e=s.d[t.name]||(s.d[t.name]={n:0,abs:0});
+  e.n++;e.abs+=Math.abs(off);if(Math.abs(off)<=10)s.ok=(s.ok||0)+1}
+function endSess(){
+  const s=S.sess;S.sess=null;if(!s||s.n<90)return;
+  const mins=Math.max(1,Math.round((performance.now()-s.t0)/60000)),pc=Math.round(100*(s.ok||0)/s.n);
+  let weak=null,wv=0;for(const k in s.d){const e=s.d[k];if(e.n>=30&&e.abs/e.n>wv){wv=e.abs/e.n;weak=k}}
+  S.lastSess="Practice: "+mins+" min · "+pc+"% in tune"+(weak?" · hardest note "+weak+" (about "+Math.round(wv)+" cents off)":"")+(S.mode==="prac"?" · "+SC[S.sc].n+", Sa = "+NOTES[S.tonic]:"");
+  $("sessText").textContent=S.lastSess;$("sessBox").hidden=false;
+  let log=[];try{log=JSON.parse(lsGet("sg-log")||"[]")}catch(e){}
+  log.unshift({d:new Date().toLocaleDateString(),t:S.lastSess});lsSet("sg-log",JSON.stringify(log.slice(0,10)));drawLog()}
+function drawLog(){
+  let log=[];try{log=JSON.parse(lsGet("sg-log")||"[]")}catch(e){}
+  const box=$("logList");box.textContent="";if(!log.length){box.textContent="No sessions yet.";return}
+  log.forEach(l=>{const d=document.createElement("div");d.textContent=l.d+" · "+l.t;box.appendChild(d)})}
+function share(text){
+  if(navigator.share)navigator.share({text}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast("Copied to your clipboard"),()=>toast("Could not copy. Select the text instead."));
+  else toast("Sharing is not available in this browser.")}
+$("shareSess").onclick=()=>share("Swara Ganith · "+S.lastSess);
+$("shareSong").onclick=()=>{if(S.top)share("Swara Ganith · "+SC[S.top.i].n+", Sa = "+NOTES[S.top.t]+" (match score "+pct(S.top)+"/100)")};
+$("tuning").onchange=function(){S.tuning=this.value};
+$("drop").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("songFile").click()}};
+drawLog();
+
+/* ---------- DSP ---------- */
+function yin(x,sr,lo,hi){
+  const W=x.length>>1,maxT=Math.min(Math.floor(sr/lo),W-1),minT=Math.max(2,Math.floor(sr/hi)),d=new Float32Array(maxT+1);
+  for(let t=1;t<=maxT;t++){let s=0;for(let i=0;i<W;i++){const q=x[i]-x[i+t];s+=q*q}d[t]=s}
+  let run=0;d[0]=1;for(let t=1;t<=maxT;t++){run+=d[t];d[t]=d[t]*t/(run||1)}
+  let tau=-1;
+  for(let t=minT;t<=maxT;t++){if(d[t]<0.15){while(t+1<=maxT&&d[t+1]<d[t])t++;tau=t;break}}
+  if(tau<0)return null;
+  const a=d[tau-1]||d[tau],c=d[tau+1]||d[tau],den=a+c-2*d[tau];
+  return{f:sr/(tau+(den?(a-c)/(2*den):0)),c:1-d[tau]}}
+const median=a=>{const s=[...a].sort((p,q)=>p-q);return s[s.length>>1]};
+function rank(h,tons){
+  const tot=h.reduce((a,b)=>a+b,0)||1,res=[];
+  for(const t of tons){const rel=[];for(let i=0;i<12;i++)rel.push(h[(t+i)%12]/tot);
+    SC.forEach((r,i)=>{const w=new Array(12).fill(0);r.s.forEach(d=>w[d]=1);w[0]=1.5;if(r.s.includes(7)&&r.v!==7)w[7]=1.5;
+      const W=w.reduce((a,b)=>a+b,0),k=r.s.length;let L=0,inM=0;
+      for(let d=0;d<12;d++){const inn=w[d]>0;L+=rel[d]*Math.log(inn?.9*w[d]/W:.1/(12-k));if(inn)inM+=rel[d]}
+      res.push({t,i,L,inM})})}
+  res.sort((a,b)=>b.L-a.L);const mx=res[0].L;let Z=0;for(const r of res)Z+=Math.exp(30*(r.L-mx));
+  for(const r of res)r.sc=Math.exp(30*(r.L-mx))/Z;return res}
+const pct=r=>Math.max(0,Math.round(r.sc*100));
+
+/* ---------- Live tuner ---------- */
+function target(m){
+  if(S.mode==="free"){const v=Math.round(m);return{v,name:NOTES[((v%12)+12)%12]+(Math.floor(v/12)-1),ins:true}}
+  let best=null,bd=1e9;const set=SC[S.sc].s;
+  for(let k=0;k<11;k++)for(const d of set){const v=12*k+S.tonic+S.shift/100+gr(d),dd=Math.abs(m-v);
+    if(dd<bd){bd=dd;best={v,d,n:12*k+S.tonic+d}}}
+  best.name=NOTES[best.n%12]+(Math.floor(best.n/12)-1)+" ("+SWARA[best.d]+")";
+  best.ins=set.includes((((Math.round(m-S.shift/100)-S.tonic)%12)+12)%12);
+  return best}
+function show(m,hz){
+  const n=Math.round(m),pc=((n%12)+12)%12,t=target(m),off=(m-t.v)*100,a=Math.abs(off),cls=a<=7?"ok":a<=25?"near":"far";
+  $("heard").innerHTML=NOTES[pc]+"<small>"+(Math.floor(n/12)-1)+"</small>";
+  $("hz").textContent=hz.toFixed(1)+" Hz";
+  $("needle").style.left=(50+Math.max(-50,Math.min(50,off))*.9)+"%";$("needle").className="needle "+cls;
+  const ad=$("advice");ad.className="advice "+cls;
+  ad.textContent=cls==="ok"?"In tune":(off>0?"↓ Lower by ":"↑ Raise by ")+Math.round(a)+" cents";
+  $("aim").textContent=S.mode==="free"?"":(t.ins?"":NOTES[pc]+" is outside this scale. ")+"Aim for "+t.name;
+  viz.pc=pc;viz.tune=a<=7?1:0;rec(t,off);say(NOTES[pc]+(Math.floor(n/12)-1)+(a<=7?", in tune":", "+Math.round(a)+" cents "+(off>0?"sharp":"flat")))}
+function idle(){
+  $("heard").textContent="–";$("hz").innerHTML="&nbsp;";$("needle").style.left="50%";$("needle").className="needle";
+  $("advice").className="advice";$("advice").innerHTML="&nbsp;";$("aim").innerHTML="&nbsp;";
+  $("status").textContent="Listening… sing or play one note";viz.pc=-1;viz.tune=0}
+
+function frame(){
+  S.raf=requestAnimationFrame(frame);
+  S.an.getFloatTimeDomainData(S.buf);
+  const x=S.buf;let rms=0;for(let i=0;i<x.length;i++)rms+=x[i]*x[i];rms=Math.sqrt(rms/x.length);
+  viz.level=Math.min(1,rms*9);$("lvl").style.width=(viz.level*100)+"%";
+  if(S.frames<40){S.frames++;S.minRms=Math.min(S.minRms,rms);S.thr=Math.max(.008,Math.min(.03,S.minRms*2.5));
+    if(S.frames===40&&S.minRms>.02)toast("This room is noisy. Move somewhere quieter or closer to the mic for better accuracy.")}
+  const r=rms>S.thr?yin(x,S.ctx.sampleRate,70,2000):null,f=r&&r.c>.88?r.f:null;
+  if(!f){
+    tick(null);
+    if(++S.miss>8){S.recent=[];S.jump=0;idle()}
+    if(rms>S.thr*1.6&&++S.quiet>40)$("status").textContent="I hear sound but no single clear note. Try one note at a time, away from a drone.";
+    return}
+  S.quiet=0;S.miss=0;
+  let m=69+12*Math.log2(f/S.a4);
+  if(S.recent.length>=3){
+    const dd=m-median(S.recent),oc=Math.round(Math.abs(dd)/12);
+    if(oc>=1&&Math.abs(Math.abs(dd)-12*oc)<.7){if(++S.jump>=8){S.recent=[];S.jump=0}else m-=Math.sign(dd)*12*oc}
+    else S.jump=0}
+  S.recent.push(m);if(S.recent.length>5)S.recent.shift();
+  if(S.recent.length<3)return;
+  const mm=median(S.recent);
+  show(mm,S.a4*Math.pow(2,(mm-69)/12));$("status").textContent="Hearing you";
+  tick(m);
+  for(let i=0;i<12;i++)S.hist[i]*=0.995;
+  S.hist[((Math.round(mm-S.shift/100)%12)+12)%12]+=1;
+  if(++S.tick%10===0)detectLive()}
+function detectLive(){
+  const tot=S.hist.reduce((a,b)=>a+b,0);if(tot<30)return;
+  const t=rank(S.hist,S.lock?[S.tonic]:ALL)[0];S.live=t;
+  $("detText").textContent="Sounds like: Sa = "+NOTES[t.t]+" · "+SC[t.i].n+" · "+pct(t)+"%";$("detBox").hidden=false}
+
+$("startBtn").onclick=()=>S.run?stop():start();
+function start(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("status").textContent="This browser cannot use the microphone.";return}
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(s=>{
+    S.stream=s;S.ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const src=S.ctx.createMediaStreamSource(s);S.an=S.ctx.createAnalyser();S.an.fftSize=4096;S.buf=new Float32Array(4096);src.connect(S.an);
+    S.run=true;S.frames=0;S.minRms=1;S.thr=.008;S.sess={t0:performance.now(),d:{},n:0};$("sessBox").hidden=true;$("startBtn").textContent="Stop";$("startBtn").classList.add("on");idle();frame()
+  }).catch(()=>{$("status").textContent="Microphone blocked. Allow microphone access, then tap Listen again."})}
+function stop(){
+  cancelAnimationFrame(S.raf);S.stream&&S.stream.getTracks().forEach(t=>t.stop());S.ctx&&S.ctx.close();
+  S.run=false;endSess();$("startBtn").textContent="Listen";$("startBtn").classList.remove("on");
+  $("status").textContent="Tap Listen and sing one note";$("heard").textContent="–";viz.pc=-1;viz.level=0;$("lvl").style.width="0"}
+
+/* ---------- Trail, gamaka, Sa calibration ---------- */
+function tick(m){
+  const now=performance.now(),T=S.trail,c=S.cal;
+  T.push({t:now,m});while(T.length&&now-T[0].t>8000)T.shift();
+  if(c&&c.on){
+    if(!c.t0)c.t0=now;if(m!==null)c.v.push(m);
+    if(c.v.length>=70)finishCal();
+    else if(now-c.t0>12000){c.on=false;$("calmsg").textContent="I could not hear a steady note. Move closer and try again."}}
+  drawTrail(now);gamaka(now)}
+$("setSa").onclick=()=>{S.cal={on:true,v:[],t0:0};$("calmsg").textContent="Sing or play your Sa and hold it steady for about 2 seconds.";if(!S.run)start()};
+function finishCal(){
+  const c=S.cal,v=c.v.slice(-60).sort((a,b)=>a-b);c.on=false;
+  if(v[53]-v[6]>0.7){$("calmsg").textContent="The note moved too much. Hold it steadier and try again.";return}
+  const s=v[30],n=Math.round(s);S.tonic=((n%12)+12)%12;S.shift=(s-n)*100;S.lock=true;S.mode="prac";sync();
+  $("calmsg").textContent="Sa set to "+NOTES[S.tonic]+" ("+(S.shift>=0?"+":"")+Math.round(S.shift)+" cents). Targets now follow your voice."}
+function drawTrail(now){
+  const cv=$("trail"),w=cv.clientWidth,h=cv.clientHeight,r=devicePixelRatio||1;if(!w)return;
+  if(cv.width!==Math.round(w*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+  const g=cv.getContext("2d"),cs=getComputedStyle(document.documentElement),col=k=>cs.getPropertyValue(k).trim();
+  g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+  const vs=S.trail.filter(p=>p.m!==null).map(p=>p.m),c=vs.length?median(vs.slice(-40)):60+S.tonic;
+  S.vc=S.vc==null?c:S.vc+(c-S.vc)*.04;
+  const lo=S.vc-8,hi=S.vc+8,Y=m=>h-(m-lo)/(hi-lo)*h,prac=S.mode==="prac",set=prac?SC[S.sc].s:ALL;
+  g.font="11px Hanken Grotesk,system-ui,sans-serif";g.textBaseline="middle";
+  for(let k=0;k<11;k++)for(const d of set){
+    const v=12*k+(prac?S.tonic+S.shift/100+gr(d):d);if(v<lo||v>hi)continue;
+    const y=Y(v);g.strokeStyle=col("--line");g.lineWidth=prac&&d===0?2:1;g.beginPath();g.moveTo(34,y);g.lineTo(w,y);g.stroke();
+    g.fillStyle=prac&&d===0?col("--ink"):col("--muted");g.fillText(prac?SWARA[d]:NOTES[d],2,y)}
+  g.strokeStyle=col("--accent");g.lineWidth=2.5;g.lineJoin="round";g.beginPath();let open=false;
+  for(const p of S.trail){if(p.m===null){open=false;continue}
+    const x=34+(p.t-(now-8000))/8000*(w-34),y=Y(p.m);open?g.lineTo(x,y):(g.moveTo(x,y),open=true)}
+  g.stroke()}
+function gamaka(now){
+  const el=$("gam"),pts=S.trail.filter(p=>p.m!==null&&now-p.t<1500);
+  if(pts.length<20){el.textContent="Pitch trail · last 8 seconds";return}
+  const v=pts.map(p=>p.m*100),mean=v.reduce((a,b)=>a+b,0)/v.length,range=Math.max(...v)-Math.min(...v);
+  let cross=0,side=0;for(const x of v){const d=x-mean;if(Math.abs(d)>8){const s=d>0?1:-1;if(side&&s!==side)cross++;side=s}}
+  const rate=cross/2/((pts[pts.length-1].t-pts[0].t)/1000),net=v[v.length-1]-v[0];
+  el.textContent="Gamaka: "+(range<35?"steady":cross>=3&&range<300?"kampita · "+rate.toFixed(1)+" Hz · ±"+Math.round(range/2)+" cents":cross<=1&&range>=80?"meend / jaru ("+(net>0?"up":"down")+")":"mixed movement")}
+
+/* ---------- Song analysis (no ML) ---------- */
+function fft(re,im){
+  const n=re.length;let j=0;
+  for(let i=1;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;
+    if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+  for(let len=2;len<=n;len<<=1){
+    const ang=-2*Math.PI/len,wr=Math.cos(ang),wi=Math.sin(ang),hl=len>>1;
+    for(let i=0;i<n;i+=len){let cr=1,ci=0;
+      for(let k=0;k<hl;k++){const a=i+k,b=a+hl,xr=re[b]*cr-im[b]*ci,xi=re[b]*ci+im[b]*cr;
+        re[b]=re[a]-xr;im[b]=im[a]-xi;re[a]+=xr;im[a]+=xi;const nr=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=nr}}}}
+$("songFile").onchange=function(){if(this.files[0])analyse(this.files[0])};
+$("songSa").onchange=showSong;
+async function chromaOf(chs,sr,total,onP,hth){
+  hth=hth===undefined?2:hth;
+  const N=16384,hop=Math.round(sr*.5),frames=Math.floor((total-N)/hop)+1;
+  if(frames<10)return null;
+  const win=new Float32Array(N),re=new Float32Array(N),im=new Float32Array(N);
+  for(let i=0;i<N;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/(N-1));
+  const kLo=Math.ceil(100*N/sr),kHi=Math.floor(1800*N/sr),mag=new Float32Array(kHi+2);
+  const fine=new Float64Array(36),fLow=new Float64Array(36),fEnd=new Float64Array(36),fp=new Uint8Array(frames*36);let f=0,sig=0;
+  while(f<frames){
+    const stop=Math.min(frames,f+10);
+    for(;f<stop;f++){
+      const s=f*hop;
+      for(let i=0;i<N;i++){let v=0;for(const ch of chs)v+=ch[s+i];re[i]=v/chs.length*win[i];im[i]=0}
+      fft(re,im);let mx=0;
+      for(let k=1;k<=kHi+1;k++){mag[k]=Math.hypot(re[k],im[k]);if(k>=kLo&&k<=kHi&&mag[k]>mx)mx=mag[k]}
+      if(mx<5)continue;sig++;
+      for(let k=kLo;k<=kHi;k++){
+        const m0=mag[k];if(m0<mx*.04||m0<mag[k-1]||m0<mag[k+1])continue;
+        let harm=false;
+        for(let h=2;h<=5&&!harm;h++){const kk=Math.round(k/h);if(Math.max(mag[kk-1],mag[kk],mag[kk+1])>hth*m0)harm=true}
+        if(harm)continue;
+        const d=mag[k-1]-2*m0+mag[k+1],p=d?.5*(mag[k-1]-mag[k+1])/d:0,fr=(k+p)*sr/N;
+        const j=((Math.round((69+12*Math.log2(fr/440))*3)%36)+36)%36;
+        fp[f*36+j]=1;if(m0<mx*.12)continue;
+        const w=m0/mx;fine[j]+=w;if(fr<260)fLow[j]+=w;if(f>=frames*.88)fEnd[j]+=w}}
+    if(onP)onP(f/frames);await new Promise(r=>setTimeout(r,0))}
+  let ba=0,bs=-1;
+  for(let a=-1;a<=1;a++){let sm=0;for(let pc=0;pc<12;pc++)sm+=fine[(((3*pc+a)%36)+36)%36];if(sm>bs){bs=sm;ba=a}}
+  const fold=a=>{const o=new Array(12).fill(0);for(let pc=0;pc<12;pc++)for(let q=-1;q<=1;q++)o[pc]+=a[(((3*pc+ba+q)%36)+36)%36];return o};
+  const pres=new Array(12).fill(0);
+  for(let fr=0;fr<frames;fr++)for(let pc=0;pc<12;pc++){let on=0;for(let q=-1;q<=1;q++)on|=fp[fr*36+(((3*pc+ba+q)%36)+36)%36];pres[pc]+=on}
+  for(let pc=0;pc<12;pc++)pres[pc]/=Math.max(1,sig);
+  return{hist:fold(fine),ba,frames,pres,low:fold(fLow),end:fold(fEnd)}}
+const SAW={drone:40,low:6,end:4,eng:0,temp:.3,g0:.55,g1:.3,fl:.4};
+function chooseSa(F,W){
+  W=W||SAW;
+  const nz=a=>{const t=a.reduce((x,y)=>x+y,0)||1;return a.map(v=>v/t)},lo=nz(F.low),en=nz(F.end),e=nz(F.hist),pr=F.pres;
+  const dr=[];for(let t=0;t<12;t++)dr.push(pr[t]+.5*pr[(t+7)%12]);
+  const mean=dr.reduce((a,b)=>a+b,0)/12,gate=W.fl+(1-W.fl)*Math.max(0,Math.min(1,(Math.max(...pr)-W.g0)/W.g1)),out=[];
+  for(let t=0;t<12;t++){const best=rank(F.hist,[t])[0];
+    const c={t,fit:30*best.L,drone:dr[t]-mean,ra:best.i};
+    c.s=c.fit+W.drone*gate*c.drone+W.low*lo[t]+W.end*en[t]+W.eng*e[t];out.push(c)}
+  out.sort((a,b)=>b.s-a.s);const mx=out[0].s;let Z=0;for(const c of out)Z+=Math.exp((c.s-mx)*W.temp);
+  for(const c of out)c.p=Math.exp((c.s-mx)*W.temp)/Z;
+  return out}
+function saWhy(F,c,cands){
+  const t=c.t,N=NOTES[t],r=[],nz=a=>{const q=a.reduce((x,y)=>x+y,0)||1;return a.map(v=>v/q)},lo=nz(F.low),en=nz(F.end),am=a=>a.indexOf(Math.max(...a));
+  const tot=F.hist.reduce((a,b)=>a+b,0)||1,f5=(t+7)%12;
+  if(F.pres[t]>=.6&&c.drone>.12){r.push(N+" sounds almost continuously in the background (in "+Math.round(F.pres[t]*100)+"% of the recording), the way a tanpura holds Sa.");
+    if(F.pres[f5]>=.5)r.push("Its fifth, "+NOTES[f5]+" (Pa), also sounds steadily, as the Pa string of a tanpura does.")}
+  if(am(lo)===t&&lo[t]>.2)r.push(N+" is the note most heard in the lowest register.");
+  if(am(en)===t&&en[t]>.25)r.push("The music settles on "+N+" at the end.");
+  const share=F.hist[t]/tot;if(F.hist.filter(v=>v>F.hist[t]).length<=1&&share>.1)r.push(N+" is one of the two most used notes ("+Math.round(share*100)+"% of the sound).");
+  const fb=cands.slice().sort((a,b)=>b.fit-a.fit)[0];
+  r.push(fb.t===t?"With Sa = "+N+", the notes fit "+SC[c.ra].n+" better than they fit any other Sa.":"On note fit alone "+NOTES[fb.t]+" was slightly ahead, but the clues above favoured "+N+".");
+  return r}
+async function analyse(file){
+  const msg=$("songMsg"),prog=$("prog");$("songOut").hidden=true;S.song=null;
+  if(file.size>60e6){msg.textContent="This file is too large. Try one under 60 MB.";return}
+  msg.textContent="Reading the audio…";prog.hidden=false;prog.value=0;
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();let buf;
+  try{buf=await ctx.decodeAudioData(await file.arrayBuffer())}
+  catch(e){msg.textContent="I could not read this file. Try an mp3, wav, m4a or ogg file.";prog.hidden=true;ctx.close();return}
+  ctx.close();
+  const sr=buf.sampleRate,chs=[];for(let c=0;c<buf.numberOfChannels;c++)chs.push(buf.getChannelData(c));
+  const total=Math.min(buf.length,Math.round(sr*360));
+  msg.textContent="Listening to the song…";
+  const r=await chromaOf(chs,sr,total,v=>{prog.value=v});prog.hidden=true;
+  if(!r){msg.textContent="This clip is too short. Use at least 6 seconds of audio.";return}
+  if(r.hist.reduce((a,b)=>a+b,0)<20){msg.textContent="I did not find enough pitched sound in this file.";return}
+  S.song=r.hist;S.feat=r;
+  msg.textContent="Analysed "+Math.round(total/sr)+" seconds"+(total<buf.length?" (the first 6 minutes)":"")+(r.ba?". The recording is about "+Math.abs(r.ba*33)+" cents "+(r.ba>0?"sharp":"flat")+" of A440.":".");
+  showSong()}
+function showSong(){
+  if(!S.song)return;
+  const F=S.feat,sel=$("songSa").value,auto=sel==="auto",cands=chooseSa(F),c=auto?cands[0]:cands.find(x=>x.t===+sel);
+  const res=rank(S.song,[c.t]),top=res[0];S.top=top;
+  $("saHead").textContent="Sa "+(auto?"detected":"chosen by you")+": "+NOTES[c.t]+(auto?" · "+Math.round(c.p*100)+"% sure":"");
+  const why=$("saWhy");why.innerHTML="";
+  const lines=auto?saWhy(F,c,cands):["You chose this Sa, so the ragas below are the best fits for it."];
+  if(auto&&c.p<.5)lines.unshift("I am not sure about this Sa, and the raga depends on it. If you know it, choose it below.");
+  if(auto){const alt=cands.slice(1,3).filter(x=>x.p>.08).map(x=>NOTES[x.t]+" ("+Math.round(x.p*100)+"%)");if(alt.length)lines.push("Other possible Sa: "+alt.join(", ")+". Choose one below if it is right.")}
+  lines.forEach(t=>{const d=document.createElement("div");d.textContent="· "+t;why.appendChild(d)});
+  const box=$("songRagas");box.innerHTML="";
+  res.slice(0,3).forEach((r,k)=>{const d=document.createElement("div");if(!k)d.className="top";
+    d.textContent=(k?"Also possible: ":"Best match: ")+SC[r.i].n+" · Sa = "+NOTES[r.t]+" · score "+pct(r)+"/100";box.appendChild(d)});
+  const overall=(auto?c.p:1)*top.sc,lvl=overall>=.7?"high":overall>=.4?"medium":"low";
+  $("songConf").textContent="Confidence: "+lvl+(auto?" (Sa "+Math.round(c.p*100)+"% sure, raga "+pct(top)+"/100 for this Sa). ":". ")+(lvl==="high"?"Both the Sa and the raga are clear.":lvl==="medium"?"Check the reasons for the Sa and the Also possible lines.":"This is not clear, possibly because of chords or many instruments. Choose the Sa yourself if you know it.");
+  const tot=S.song.reduce((a,b)=>a+b,0),rel=[];for(let i=0;i<12;i++)rel.push(S.song[(top.t+i)%12]/tot);
+  const R=SC[top.i],used=[...Array(12).keys()].filter(d=>rel[d]>=.04).sort((a,b)=>rel[b]-rel[a]).map(d=>SWARA[d]),miss=R.s.filter(d=>rel[d]<.04).map(d=>SWARA[d]);
+  $("songWhy").textContent="Why this raga: the most used notes were "+used.slice(0,5).join(", ")+", and "+Math.round(top.inM*100)+"% of the sound lies inside it."+(miss.length?" Not heard: "+miss.join(", ")+".":"")+(R.a?" It has the same notes as "+R.a+", and notes alone cannot tell those apart.":"")+" This compares the notes used, not the phrases, so treat it as a strong hint rather than proof.";
+  const mx=Math.max(...S.song),set=R.s;$("sBars").innerHTML="";$("sNames").innerHTML="";
+  for(let i=0;i<12;i++){const inS=set.includes(i),b=document.createElement("div");
+    b.style.height=Math.max(4,S.song[(top.t+i)%12]/mx*100)+"%";if(inS)b.className="in";$("sBars").appendChild(b);
+    const n=document.createElement("div");n.textContent=SWARA[i];if(inS)n.className="on";$("sNames").appendChild(n)}
+  $("songOut").hidden=false}
+
+/* ---------- 3D scene: instruments that follow the scroll ---------- */
+function initGL(){
+  const dark=!matchMedia("(prefers-color-scheme: light)").matches;
+  const R=new THREE.WebGLRenderer({canvas:$("gl"),antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,.1,100);cam.position.set(0,0,11);
+  sc.add(new THREE.HemisphereLight(0xf5ecd9,0x6b5a48,.95));
+  const sun=new THREE.DirectionalLight(0xffd9a0,1.25);sun.position.set(3,5,7);sc.add(sun);
+  const fill=new THREE.DirectionalLight(0x9fc4b0,.4);fill.position.set(-6,2,4);sc.add(fill);
+  const glow=new THREE.PointLight(0xf0c46a,0,14);glow.position.set(0,1,5);sc.add(glow);
+  const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.05},o||{}));
+  const add=(p,g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);p.add(o);return o};
+  const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),Cy=(a,b,h,s)=>new THREE.CylinderGeometry(a,b,h,s||32),Tor=(r,t)=>new THREE.TorusGeometry(r,t,12,48);
+  const flat=o=>{o.rotation.x=Math.PI/2;return o};
+  const WT=(()=>{const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,256,256);
+    for(let i=0;i<110;i++){g.strokeStyle="rgba(70,35,12,"+(.05+Math.random()*.14)+")";g.lineWidth=.6+Math.random()*1.8;const x=Math.random()*256,a=Math.random()*6;g.beginPath();for(let y=0;y<=256;y+=16)g.lineTo(x+Math.sin(y*.04+a)*5,y);g.stroke()}
+    const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t})();
+
+  function harmonium(){
+    const g=new THREE.Group(),wood=M(0x7a4426,{roughness:.45,map:WT}),dk=M(0x2b1a12),iv=M(0xeee4cc),bk=M(0x17110e),leather=M(0x5a2e1d,{roughness:.8});
+    add(g,B(3.4,1.3,1.9),wood);add(g,B(3.5,.12,2),M(0x93592f),0,.7,0);add(g,B(2.6,.45,.06),dk,0,.3,.97);
+    for(let i=0;i<5;i++)add(g,B(2.5,.025,.04),M(0xc9a15a,{metalness:.7,roughness:.3}),0,.14+i*.07,1.0);
+    const blackAt=[0,1,3,4,5,7,8,10,11,12];
+    for(let i=0;i<14;i++){const x=-1.35+i*.207;add(g,B(.19,.1,.8),iv,x,-.12,1.35);if(blackAt.includes(i))add(g,B(.11,.12,.5),bk,x+.103,-.05,1.2)}
+    for(let i=0;i<7;i++)add(g,B(i%2?2.5:2.7,1.0,.1),leather,0,0,-1.05-i*.17);
+    add(g,B(2.8,1.15,.16),wood,0,0,-2.35);
+    return g}
+
+  function violin(){
+    const g=new THREE.Group(),wood=M(0xa3501f,{roughness:.32,metalness:.1,map:WT}),eb=M(0x1e1511,{roughness:.4}),V=(x,y)=>new THREE.Vector2(x,y);
+    const half=[[.4,-.97],[.62,-.75],[.6,-.4],[.36,-.1],[.4,.15],[.58,.45],[.52,.8],[.28,.98]];
+    const sh=new THREE.Shape();sh.moveTo(0,-1);
+    sh.splineThru(half.map(p=>V(p[0],p[1])).concat([V(0,1)]));
+    sh.splineThru(half.slice().reverse().map(p=>V(-p[0],p[1])).concat([V(0,-1)]));
+    const geo=new THREE.ExtrudeGeometry(sh,{depth:.3,bevelEnabled:true,bevelSize:.06,bevelThickness:.08,bevelSegments:3,curveSegments:28});
+    geo.translate(0,0,-.15);add(g,geo,wood);
+    add(g,B(.14,2.0,.06),eb,0,1.3,.3);add(g,B(.2,.35,.18),eb,0,2.45,.15);add(g,new THREE.SphereGeometry(.14,16,16),wood,0,2.72,.12);
+    [-1,1].forEach(s=>{add(g,Cy(.04,.04,.2,12),eb,s*.17,2.45,.15).rotation.z=Math.PI/2});
+    add(g,B(.4,.1,.15),M(0xd9b98a),0,-.3,.36);add(g,B(.18,.5,.05),eb,0,-.62,.3);
+    [-1,1].forEach(s=>add(g,B(.03,.38,.03),eb,s*.24,-.12,.24).rotation.z=s*.15);
+    [-.09,-.03,.03,.09].forEach(x=>add(g,Cy(.008,.008,3.2,6),M(0xe5dcc5,{metalness:.6}),x,.8,.4));
+    const bow=new THREE.Group();add(bow,Cy(.016,.016,3.4,8),M(0x5a3a20),0,0,0);add(bow,B(.04,.012,3.2),M(0xf0e8d6),.03,0,0).rotation.x=Math.PI/2;
+    add(bow,B(.07,.12,.08),eb,0,-1.65,0);bow.position.set(.3,-.15,.8);bow.rotation.z=1.25;bow.rotation.y=.2;g.add(bow);
+    g.rotation.z=-.12;return g}
+
+  function tabla(){
+    const g=new THREE.Group(),skin=M(0xe8dcc0,{roughness:.8}),lea=M(0x5a3420),cop=M(0xb8683a,{metalness:.8,roughness:.3}),wd=M(0x7a4426,{map:WT}),ink=M(0x15100d);
+    const d=new THREE.Group();d.position.set(.95,-.05,0);
+    add(d,Cy(.5,.62,1.5,40),wd);add(d,Cy(.62,.62,.06,40),skin,0,.78,0);flat(add(d,Tor(.6,.05),lea,0,.78,0));add(d,Cy(.22,.22,.07,32),ink,0,.8,0);
+    for(let i=0;i<12;i++){const a=i/12*Math.PI*2;add(d,B(.03,1.3,.03),lea,Math.cos(a)*.56,0,Math.sin(a)*.56)}
+    const b=new THREE.Group();b.position.set(-.95,-.25,.1);
+    add(b,Cy(.88,.55,1.1,40),cop);add(b,Cy(.88,.88,.06,40),skin,0,.58,0);flat(add(b,Tor(.86,.06),lea,0,.58,0));add(b,Cy(.3,.3,.07,32),ink,.18,.6,0);
+    g.add(d,b);
+    flat(add(g,Tor(.7,.2),M(0xa85a3a,{roughness:.9}),.95,-.85,0));flat(add(g,Tor(.95,.22),M(0xa85a3a,{roughness:.9}),-.95,-.85,.1));
+    return g}
+
+  function bansuri(){
+    const g=new THREE.Group(),bam=M(0xd6ab62,{roughness:.5}),band=M(0x6b3a1f),hole=M(0x2a1a10);
+    add(g,Cy(.11,.11,4.6,24),bam);
+    [-2.1,-1.2,0,1.2,2.1].forEach(y=>add(g,Cy(.125,.125,.07,24),band,0,y,0));
+    [-.3,.1,.5,.9,1.3,1.7].forEach(y=>flat(add(g,Cy(.04,.04,.03,12),hole,0,y,.105)));
+    flat(add(g,Cy(.05,.05,.03,12),hole,0,-1.75,.105));
+    g.rotation.z=.55;g.rotation.y=.35;return g}
+
+  function sitar(){
+    const g=new THREE.Group(),gd=M(0xb9783a,{roughness:.4}),nk=M(0x6e3d22,{map:WT}),gold=M(0xd9b36a,{metalness:.8,roughness:.3});
+    add(g,new THREE.SphereGeometry(1,40,28),gd,0,-1.5,0).scale.set(1,1.05,.5);
+    flat(add(g,Cy(.6,.6,.03,32),M(0xe3c79a),0,-1.4,.5));
+    add(g,B(.34,4.0,.12),nk,0,1.4,0);
+    for(let i=0;i<10;i++)add(g,B(.4,.025,.02),gold,0,-.3+i*.34,.08);
+    add(g,B(.5,.05,.1),M(0xf0e8d6),0,-1.3,.55);
+    [-.1,-.06,-.02,.02,.06,.1].forEach(x=>{const s=add(g,Cy(.008,.008,5.0,6),M(0xe5dcc5,{metalness:.6}),x,.85,.28);s.rotation.x=.06});
+    add(g,new THREE.SphereGeometry(.42,28,20),gd,0,3.5,-.15);
+    [0,1,2].forEach(i=>{[-1,1].forEach(s=>flat(add(g,Cy(.04,.04,.2,10),nk,s*.22,2.5+i*.3,0)).rotation.z=Math.PI/2)});
+    return g}
+
+  const defs=[[harmonium,-1,1.0,"Harmonium"],[violin,1,.82,"Violin"],[tabla,-1,1.05,"Tabla"],[bansuri,1,.9,"Bansuri"],[sitar,-1,.62,"Sitar"]];
+  const INS=defs.map(d=>{const w=new THREE.Group();w.add(d[0]());sc.add(w);return{w,side:d[1],k:d[2],name:d[3]}});
+  const N=450,pos=new Float32Array(N*3);for(let i=0;i<N*3;i++)pos[i]=(Math.random()-.5)*26;
+  const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:.045,color:dark?0xf5ecd9:0x7a5a2a,transparent:true,opacity:.5,depthWrite:false}));sc.add(dust);
+  let mx=0,aspect=1,sideX=4,fit=1,sp=0,sm=0,lastCap=-1;
+  addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5});
+  function size(){
+    R.setSize(innerWidth,innerHeight,false);aspect=innerWidth/innerHeight;cam.aspect=aspect;cam.updateProjectionMatrix();
+    const halfW=Math.tan(THREE.MathUtils.degToRad(21))*11*aspect;sideX=Math.min(4.6,halfW*(aspect<.8?.9:.62));fit=Math.min(1,.5+aspect*.4)}
+  addEventListener("resize",size);size();
+  const clk=new THREE.Clock(),still=matchMedia("(prefers-reduced-motion: reduce)").matches,cap=$("cap"),n=INS.length;
+  (function loop(){
+    requestAnimationFrame(loop);if(S.calm||document.hidden){S.perf.last=0;return}const nw=performance.now(),P=S.perf;if(P.last){P.ft=P.ft*.95+(nw-P.last)*.05;if(++P.fc>150&&P.ft>48)setCalm(true,true)}P.last=nw;const t=clk.getElapsedTime();
+    const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.min(1,Math.max(0,scrollY/max));
+    sp+=(p-sp)*.08;sm+=(viz.level-sm)*.15;
+    INS.forEach((o,i)=>{
+      const s=sp*(n-1)-i,a=Math.min(1,Math.abs(s)),e=a*a;
+      o.w.visible=a<.995;
+      o.w.position.set(o.side*(sideX+e*8),s*1.3+(still?0:Math.sin(t*.8+i)*.12),-e*3);
+      o.w.rotation.y=-o.side*.55+s*.9+(still?0:Math.sin(t*.4+i)*.08);
+      o.w.rotation.x=.12+(still?0:Math.sin(t*20)*sm*.01);
+      o.w.scale.setScalar(o.k*fit*(1-.25*a)*(1+sm*.05))});
+    const near=Math.round(sp*(n-1));
+    if(near!==lastCap){lastCap=near;const o=INS[near];cap.textContent=o.name;cap.style.left=o.side<0?"22px":"auto";cap.style.right=o.side>0?"22px":"auto"}
+    glow.intensity+=(sm*3-glow.intensity)*.1;
+    dust.position.y=sp*4;dust.rotation.y=still?0:t*.012;
+    cam.position.x+=(mx*.6-cam.position.x)*.05;cam.lookAt(0,0,0);R.render(sc,cam)})();
+}
+
+/* ---------- Motion ---------- */
+function motion(){
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!window.gsap||still)return;
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){lenis=new Lenis({lerp:.1});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  gsap.from(".hero .in",{y:40,opacity:0,duration:1.4,stagger:.18,ease:"power3.out",delay:.2});
+  gsap.utils.toArray(".reveal").forEach(el=>gsap.from(el,{y:60,opacity:0,duration:1.1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}}))}
+
+try{initGL()}catch(e){document.body.classList.add("calm")}
+try{motion()}catch(e){}
+})();
+</script>
+</body>
+</html>
