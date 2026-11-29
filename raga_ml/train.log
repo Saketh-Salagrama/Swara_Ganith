@@ -1,0 +1,22 @@
+[    1s] Sa features train (2100, 12, 51)
+[    1s] Sa features testA (600, 12, 51)
+[    2s] Sa features testB (600, 12, 51)
+[    2s] Sa Logistic Regression cv 0.827 A 0.847 B 0.632
+[   75s] Sa Random Forest cv 0.838 A 0.843 B 0.643
+[   83s] Sa Gradient Boosting cv 0.867 A 0.892 B 0.712
+[   90s] Sa Neural net (MLP) cv 0.848 A 0.877 B 0.670
+[   90s] best Sa model by CV: Gradient Boosting
+[   91s] Raga Logistic Regression cv 0.741 A 0.767 B 0.465
+[   97s] Raga SVM (RBF) cv 0.737 A 0.757 B 0.448
+[  111s] Raga Random Forest cv 0.769 A 0.802 B 0.450
+[  162s] Raga Gradient Boosting cv 0.776 A 0.793 B 0.435
+[  165s] Raga Neural net (MLP) cv 0.760 A 0.787 B 0.487
+[  179s] pipeline Random Forest + ML Sa (argmax Sa) A 0.710 B 0.357
+[  216s] pipeline Random Forest + ML Sa (marginalised over Sa) A 0.710 B 0.357
+[  236s] pipeline Gradient Boosting + ML Sa (argmax Sa) A 0.710 B 0.350
+[  294s] pipeline Gradient Boosting + ML Sa (marginalised over Sa) A 0.713 B 0.348
+[  294s] pipeline Logistic Regression + ML Sa (argmax Sa) A 0.690 B 0.370
+[  295s] pipeline Logistic Regression + ML Sa (marginalised over Sa) A 0.685 B 0.373
+[  295s] best pipeline: Random Forest + ML Sa (argmax Sa)
+[  324s] deployed (60-tree) pipeline {'testA': 0.668, 'testB': 0.292}
+[  325s] DONE
